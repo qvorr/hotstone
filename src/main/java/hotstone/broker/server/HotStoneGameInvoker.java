@@ -30,6 +30,9 @@ import hotstone.broker.common.OperationNames;
 import hotstone.framework.Hero;
 import hotstone.framework.Player;
 import io.javalin.plugin.bundled.RedirectToLowercasePathPlugin;
+import jakarta.servlet.http.HttpServletResponse;
+
+import java.net.http.HttpClient;
 
 /** TODO: Template code for solving the Broker exercises */
 public class HotStoneGameInvoker implements Invoker {
@@ -58,17 +61,17 @@ public class HotStoneGameInvoker implements Invoker {
       if(requestObject.getOperationName().startsWith(OperationNames.GAME_PREFIX)) {
         reply = switch (requestObject.getOperationName()) {
           case OperationNames.GAME_GET_TURN_NUMBER ->
-                  new ReplyObject(200, "" + game.getTurnNumber());
+                  new ReplyObject(HttpServletResponse.SC_OK, "" + game.getTurnNumber());
           case OperationNames.GAME_GET_DECK_SIZE ->
-                  new ReplyObject(200, "" + game.getDeckSize(gson.fromJson(array.get(0), Player.class)));
+                  new ReplyObject(HttpServletResponse.SC_OK, "" + game.getDeckSize(gson.fromJson(array.get(0), Player.class)));
           case OperationNames.GAME_GET_PLAYER_IN_TURN ->
-                  new ReplyObject(200, "" + game.getPlayerInTurn());
+                  new ReplyObject(HttpServletResponse.SC_OK, "" + game.getPlayerInTurn());
           case OperationNames.GAME_GET_HAND_SIZE ->
-                  new ReplyObject(200, "" + game.getHandSize(gson.fromJson(array.get(0), Player.class)));
+                  new ReplyObject(HttpServletResponse.SC_OK, "" + game.getHandSize(gson.fromJson(array.get(0), Player.class)));
           case OperationNames.GAME_GET_WINNER ->
-                  new ReplyObject(200, "" + game.getWinner());
+                  new ReplyObject(HttpServletResponse.SC_OK, "" + game.getWinner());
           default ->
-                  new ReplyObject(500, "Something went wrong");
+                  new ReplyObject(HttpServletResponse.SC_NOT_IMPLEMENTED, "Something went wrong");
         };
 
       }else if(requestObject.getOperationName().startsWith(OperationNames.HERO_PREFIX)) {
@@ -76,46 +79,46 @@ public class HotStoneGameInvoker implements Invoker {
 
         reply = switch (requestObject.getOperationName()) {
           case OperationNames.HERO_GET_MANA ->
-                  new ReplyObject(200, "" + hero.getMana());
+                  new ReplyObject(HttpServletResponse.SC_OK, "" + hero.getMana());
           case OperationNames.HERO_GET_HEALTH ->
-                  new ReplyObject(200, "" + hero.getHealth());
+                  new ReplyObject(HttpServletResponse.SC_OK, "" + hero.getHealth());
           case OperationNames.HERO_GET_TYPE ->
-                  new ReplyObject(200, hero.getType());
+                  new ReplyObject(HttpServletResponse.SC_OK, hero.getType());
           case OperationNames.HERO_GET_OWNER ->
-                  new ReplyObject(200, "" + hero.getOwner());
+                  new ReplyObject(HttpServletResponse.SC_OK, "" + hero.getOwner());
           case OperationNames.HERO_GET_EFFECT_DESCRIPTION ->
-                  new ReplyObject(200, hero.getEffectDescription());
+                  new ReplyObject(HttpServletResponse.SC_OK, hero.getEffectDescription());
           case OperationNames.HERO_CAN_USE_POWER ->
-                  new ReplyObject(200, "" + hero.canUsePower());
+                  new ReplyObject(HttpServletResponse.SC_OK, "" + hero.canUsePower());
           default ->
-                  new ReplyObject(500, "Something went wrong");
+                  new ReplyObject(HttpServletResponse.SC_NOT_IMPLEMENTED, "Something went wrong");
         };
       }else if(requestObject.getOperationName().startsWith(OperationNames.CARD_PREFIX)){
         Card card = lookupCard(objectId);
         reply = switch(requestObject.getOperationName()){
           case OperationNames.CARD_GET_NAME ->
-                  new ReplyObject(200, card.getName());
+                  new ReplyObject(HttpServletResponse.SC_OK, card.getName());
           case OperationNames.CARD_GET_MANA_COST ->
-                  new ReplyObject(200, "" + card.getManaCost());
+                  new ReplyObject(HttpServletResponse.SC_OK, "" + card.getManaCost());
           case OperationNames.CARD_GET_ATTACK ->
-                  new ReplyObject(200, "" + card.getAttack());
+                  new ReplyObject(HttpServletResponse.SC_OK, "" + card.getAttack());
           case OperationNames.CARD_GET_HEALTH ->
-                  new ReplyObject(200, "" + card.getHealth());
+                  new ReplyObject(HttpServletResponse.SC_OK, "" + card.getHealth());
           case OperationNames.CARD_GET_OWNER ->
-                  new ReplyObject(200, "" + card.getOwner());
+                  new ReplyObject(HttpServletResponse.SC_OK, "" + card.getOwner());
           case OperationNames.CARD_IS_ACTIVE ->
-                  new ReplyObject(200, "" + card.isActive());
+                  new ReplyObject(HttpServletResponse.SC_OK, "" + card.isActive());
           case OperationNames.CARD_GET_EFFECT_DESCRIPTION ->
-                  new ReplyObject(200, card.getEffectDescription());
+                  new ReplyObject(HttpServletResponse.SC_OK, card.getEffectDescription());
           default ->
-                  new ReplyObject(500, "Something went wrong");
+                  new ReplyObject(HttpServletResponse.SC_NOT_IMPLEMENTED, "Something went wrong");
         };
       } else{
-        reply = new ReplyObject(500, "Something went wrong");
+        reply = new ReplyObject(HttpServletResponse.SC_NOT_IMPLEMENTED, "Something went wrong");
       }
 
     }catch(Exception e){
-      reply = new ReplyObject(500, e.getMessage());
+      reply = new ReplyObject(HttpServletResponse.SC_NOT_IMPLEMENTED, e.getMessage());
     }
 
 
