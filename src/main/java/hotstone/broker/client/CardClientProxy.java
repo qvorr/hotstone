@@ -6,8 +6,6 @@ import hotstone.broker.common.OperationNames;
 import hotstone.framework.Card;
 import hotstone.framework.Player;
 
-import javax.management.OperationsException;
-
 public class CardClientProxy implements Card, ClientProxy {
 
     private final Requestor requestor;
@@ -57,5 +55,21 @@ public class CardClientProxy implements Card, ClientProxy {
 
     public String getId(){
        return objid;
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (!(other instanceof CardClientProxy that)) {
+            return false;
+        }
+        return requestor == that.requestor && objid.equals(that.objid);
+    }
+
+    @Override
+    public int hashCode() {
+        return 31 * System.identityHashCode(requestor) + objid.hashCode();
     }
 }

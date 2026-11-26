@@ -34,6 +34,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.CoreMatchers.*;
 
@@ -152,6 +155,17 @@ public class TestGameBroker {
         assertThat(firstCard.getAttack(), is(3));
     }
 
+    @Test
+    public void shouldUseRemoteCardIdentityWhenLookingUpHandFigures(){
+        Card cardFromHand = gameClientProxy.getHand(Player.FINDUS)
+                .iterator().next();
+        Map<Card, String> figuresByCard = new HashMap<>();
+        figuresByCard.put(cardFromHand, "figure");
+
+        Card cardFromIndex = gameClientProxy.getCardInHand(Player.FINDUS, 0);
+
+        assertThat(figuresByCard.get(cardFromIndex), is("figure"));
+    }
 
     @Test
     public void getField(){

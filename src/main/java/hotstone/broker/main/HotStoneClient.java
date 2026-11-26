@@ -21,14 +21,13 @@ import frds.broker.ipc.http.UriTunnelClientRequestHandler;
 import frds.broker.marshall.json.StandardJSONRequestor;
 import hotstone.broker.client.GameClientProxy;
 import hotstone.broker.common.BrokerConstants;
-import hotstone.broker.server.NameSpace;
 import hotstone.framework.Game;
 import hotstone.framework.Player;
-/* TODO: Uncomment these to get the MiniDraw library
+import hotstone.view.core.HotStoneDrawingType;
+import hotstone.view.core.HotStoneFactory;
+import hotstone.view.tool.RemotePlayStateTool;
 import minidraw.framework.DrawingEditor;
-import minidraw.framework.Factory;
 import minidraw.standard.MiniDrawApplication;
-*/
 
 public class HotStoneClient {
   public static void main(String[] args) {
@@ -51,22 +50,11 @@ public class HotStoneClient {
     // Create the game client proxy
     Game game = new GameClientProxy(requestor);
 
-    // Next setup the MiniDraw HotStone UI for that game
-
-    /* TODO: Create a MiniDraw Application with the Factory
-     * in OPPONENT_MODE, open the editor, and set a tool that
-     * can handle the normal user events PLUS allows hitting the
-     * 'Next Opp Act' / refresh button to do 'brute force redrawing'
-     */
-
-   /* Code is something ala
     DrawingEditor editor =
             new MiniDrawApplication( "HotStone Client on host: " + host,
                     new HotStoneFactory(game, who,
                             HotStoneDrawingType.OPPONENT_MODE) );
     editor.open();
-
-    editor.setTool(new RemotePlayStateTool(...));
-  */
+    editor.setTool(new RemotePlayStateTool(editor, game, who));
   }
 }

@@ -23,6 +23,8 @@ import hotstone.broker.doubles.StubGameForBroker;
 import hotstone.broker.server.HotStoneGameInvoker;
 import hotstone.broker.server.NameSpace;
 import hotstone.framework.Game;
+import hotstone.standard.Factories.AlphaFactory;
+import hotstone.standard.StandardHotStoneGame;
 
 /** The main program running the HotStone Server,
  * using the FRDS.Broker library's ServerRequestHandler
@@ -36,7 +38,7 @@ public class HotStoneServer {
   public HotStoneServer() {
     int port = BrokerConstants.HOTSTONE_PORT;
     // Define the server side root servant
-    Game servant = new StubGameForBroker();
+    Game servant = new StandardHotStoneGame(new AlphaFactory());
 
     // Create server side implementation of Broker roles
     Invoker invoker = new HotStoneGameInvoker(servant, new NameSpace());
