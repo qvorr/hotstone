@@ -16,11 +16,15 @@
 
 package hotstone.broker.client;
 
+import com.google.gson.reflect.TypeToken;
 import frds.broker.ClientProxy;
 import frds.broker.Requestor;
 import hotstone.framework.*;
 import hotstone.observer.GameObserver;
 import hotstone.broker.common.OperationNames;
+
+import java.lang.reflect.Type;
+import java.util.List;
 
 /** TODO: Template/starter code for your ClientProxy of Game.
  */
@@ -40,7 +44,8 @@ public class GameClientProxy implements Game, ClientProxy {
 
   @Override
   public Hero getHero(Player who) {
-    return null;
+    String id = requestor.sendRequestAndAwaitReply(singletonid, OperationNames.GAME_GET_HERO, String.class, who);
+    return new HeroClientProxy(requestor, id);
   }
 
   @Override
@@ -62,12 +67,24 @@ public class GameClientProxy implements Game, ClientProxy {
 
   @Override
   public Card getCardInHand(Player who, int indexInHand) {
-    return null;
+    String id =  requestor.sendRequestAndAwaitReply(singletonid, OperationNames.GAME_GET_CARD_IN_HAND, String.class, who, indexInHand);
+    return new CardClientProxy(id, requestor);
   }
 
   @Override
   public Iterable<? extends Card> getHand(Player who) {
-    return null;
+    Type listOfString = new TypeToken<List<String>>() {}.getType();
+
+    List<String> ids = requestor.sendRequestAndAwaitReply(
+            singletonid,
+            OperationNames.GAME_GET_HAND,
+            listOfString,
+            who
+    );
+
+    return ids.stream()
+            .map(id -> new CardClientProxy(id, requestor))
+            .toList();
   }
 
   @Override
@@ -77,42 +94,57 @@ public class GameClientProxy implements Game, ClientProxy {
 
   @Override
   public Card getCardInField(Player who, int indexInField) {
-    return null;
+    String id =  requestor.sendRequestAndAwaitReply(singletonid, OperationNames.GAME_GET_CARD_IN_FIELD, String.class, who, indexInField);
+    return new CardClientProxy(id, requestor);
   }
 
   @Override
   public Iterable<? extends Card> getField(Player who) {
-    return null;
+    Type listOfString = new TypeToken<List<String>>() {}.getType();
+
+    List<String> ids = requestor.sendRequestAndAwaitReply(
+            singletonid,
+            OperationNames.GAME_GET_FIELD,
+            listOfString,
+            who
+    );
+
+    return ids.stream()
+            .map(id -> new CardClientProxy(id, requestor))
+            .toList();
   }
 
   @Override
   public int getFieldSize(Player who) {
-    return 0;
+    return requestor.sendRequestAndAwaitReply(singletonid, OperationNames.GAME_GET_FIELD_SIZE, Integer.class, who);
   }
 
   @Override
   public void endTurn() {
-
+    requestor.sendRequestAndAwaitReply(singletonid, OperationNames.GAME_END_OF_TURN, null);
   }
 
   @Override
   public Status playCard(Player who, Card card, int atIndex) {
-    return null;
+    return requestor.sendRequestAndAwaitReply(singletonid, OperationNames.GAME_PLAY_CARD, Status.class, who, ((CardClientProxy) card).getId(), atIndex);
   }
 
   @Override
   public Status attackCard(Player playerAttacking, Card attackingCard, Card defendingCard) {
-    return null;
+    String attackerId = ((CardClientProxy) attackingCard).getId();
+    String defenderId = ((CardClientProxy) defendingCard).getId();
+    return requestor.sendRequestAndAwaitReply(singletonid, OperationNames.GAME_ATTACK_CARD, Status.class, playerAttacking, attackerId, defenderId);
   }
 
   @Override
   public Status attackHero(Player playerAttacking, Card attackingCard) {
-    return null;
+    String attackerId = ((CardClientProxy) attackingCard).getId();
+    return requestor.sendRequestAndAwaitReply(singletonid, OperationNames.GAME_ATTACK_HERO, Status.class, playerAttacking, attackerId);
   }
 
   @Override
   public Status usePower(Player who) {
-    return null;
+    return requestor.sendRequestAndAwaitReply(singletonid, OperationNames.GAME_USE_POWER, Status.class, who);
   }
 
   @Override

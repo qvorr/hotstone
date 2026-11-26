@@ -10,10 +10,11 @@ import hotstone.framework.Player;
 public class HeroClientProxy implements Hero, ClientProxy {
 
     private final Requestor requestor;
-    private final String objid = "pendingg";
+    private final String objid;
 
-    public HeroClientProxy(Requestor requestor){
+    public HeroClientProxy(Requestor requestor, String objid){
         this.requestor = requestor;
+        this.objid = objid;
     }
 
 
@@ -46,5 +47,9 @@ public class HeroClientProxy implements Hero, ClientProxy {
     @Override
     public String getEffectDescription() {
         return requestor.sendRequestAndAwaitReply(objid, OperationNames.HERO_GET_EFFECT_DESCRIPTION, String.class);
+    }
+
+    public String getId(){
+        return objid;
     }
 }

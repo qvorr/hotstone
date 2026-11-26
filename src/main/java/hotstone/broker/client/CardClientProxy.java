@@ -11,9 +11,10 @@ import javax.management.OperationsException;
 public class CardClientProxy implements Card, ClientProxy {
 
     private final Requestor requestor;
-    private final String objid = "pendingg";
+    private final String objid;
 
-    public CardClientProxy(Requestor requestor){
+    public CardClientProxy(String id, Requestor requestor){
+        objid = id;
         this.requestor = requestor;
     }
 
@@ -52,5 +53,9 @@ public class CardClientProxy implements Card, ClientProxy {
     @Override
     public String getEffectDescription() {
         return requestor.sendRequestAndAwaitReply(objid, OperationNames.CARD_GET_EFFECT_DESCRIPTION, String.class);
+    }
+
+    public String getId(){
+       return objid;
     }
 }

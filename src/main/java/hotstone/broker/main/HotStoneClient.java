@@ -21,6 +21,7 @@ import frds.broker.ipc.http.UriTunnelClientRequestHandler;
 import frds.broker.marshall.json.StandardJSONRequestor;
 import hotstone.broker.client.GameClientProxy;
 import hotstone.broker.common.BrokerConstants;
+import hotstone.broker.server.NameSpace;
 import hotstone.framework.Game;
 import hotstone.framework.Player;
 /* TODO: Uncomment these to get the MiniDraw library

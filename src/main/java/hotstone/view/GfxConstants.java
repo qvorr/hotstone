@@ -28,8 +28,8 @@ public class GfxConstants {
   // works. If you change it, have a look at Y_FIELD_OFFSET
   // which may need to be adjusted to move minions further
   // up on the battlefield.
-  public static final int SCREEN_WIDTH_PIXELS = 1100;
-  public static final int SCREEN_HEIGHT_PIXELS = 840; // Normally 840
+  public static final int SCREEN_WIDTH_PIXELS = 900;
+  public static final int SCREEN_HEIGHT_PIXELS = 640; // Normally 840
 
   // Position of central graphical actors - My own hero
   public static final Point MY_HERO_POSITION =

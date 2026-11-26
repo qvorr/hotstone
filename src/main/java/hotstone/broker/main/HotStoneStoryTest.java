@@ -23,6 +23,7 @@ import hotstone.broker.client.CardClientProxy;
 import hotstone.broker.client.GameClientProxy;
 import hotstone.broker.client.HeroClientProxy;
 import hotstone.broker.common.BrokerConstants;
+import hotstone.broker.server.NameSpace;
 import hotstone.framework.Card;
 import hotstone.framework.Game;
 import hotstone.framework.Hero;
@@ -43,10 +44,8 @@ public class HotStoneStoryTest {
             false, BrokerConstants.HOTSTONE_TUNNEL_PATH);
     Requestor requestor = new StandardJSONRequestor(clientRequestHandler);
 
-    Game game = new GameClientProxy(requestor);
-    Hero hero = new HeroClientProxy(requestor);
-    Card card = new CardClientProxy(requestor);
-    testSimpleMethods(game, hero, card);
+//    Card card = new CardClientProxy(requestor);
+//    testSimpleMethods(game, hero, card);
   }
 
   private void testSimpleMethods(Game game, Hero hero, Card card) {

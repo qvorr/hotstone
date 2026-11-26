@@ -21,6 +21,7 @@ import frds.broker.ipc.http.UriTunnelServerRequestHandler;
 import hotstone.broker.common.BrokerConstants;
 import hotstone.broker.doubles.StubGameForBroker;
 import hotstone.broker.server.HotStoneGameInvoker;
+import hotstone.broker.server.NameSpace;
 import hotstone.framework.Game;
 
 /** The main program running the HotStone Server,
@@ -38,7 +39,7 @@ public class HotStoneServer {
     Game servant = new StubGameForBroker();
 
     // Create server side implementation of Broker roles
-    Invoker invoker = new HotStoneGameInvoker(servant);
+    Invoker invoker = new HotStoneGameInvoker(servant, new NameSpace());
     UriTunnelServerRequestHandler srh =
             new UriTunnelServerRequestHandler(invoker, port,
                     BrokerConstants.HOTSTONE_TUNNEL_PATH);
