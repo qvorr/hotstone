@@ -67,7 +67,8 @@ public class GameClientProxy implements Game, ClientProxy {
 
   @Override
   public Card getCardInHand(Player who, int indexInHand) {
-    String id =  requestor.sendRequestAndAwaitReply(singletonid, OperationNames.GAME_GET_CARD_IN_HAND, String.class, who, indexInHand);
+    String id =  requestor.sendRequestAndAwaitReply(singletonid,
+            OperationNames.GAME_GET_CARD_IN_HAND, String.class, who, indexInHand);
     return new CardClientProxy(id, requestor);
   }
 
@@ -126,7 +127,9 @@ public class GameClientProxy implements Game, ClientProxy {
 
   @Override
   public Status playCard(Player who, Card card, int atIndex) {
-    return requestor.sendRequestAndAwaitReply(singletonid, OperationNames.GAME_PLAY_CARD, Status.class, who, ((CardClientProxy) card).getId(), atIndex);
+    return requestor.sendRequestAndAwaitReply(singletonid,
+            OperationNames.GAME_PLAY_CARD, Status.class, who,
+            ((CardClientProxy) card).getId(), atIndex);
   }
 
   @Override

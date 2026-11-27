@@ -7,8 +7,8 @@ import hotstone.broker.client.CardClientProxy;
 import hotstone.broker.client.GameClientProxy;
 import hotstone.broker.doubles.LocalMethodClientRequestHandler;
 import hotstone.broker.doubles.StubGameForBroker;
-import hotstone.broker.server.HotStoneGameInvoker;
 import hotstone.broker.server.NameSpace;
+import hotstone.broker.server.RootInvoker;
 import hotstone.framework.Card;
 import hotstone.framework.Game;
 import hotstone.framework.Player;
@@ -28,7 +28,7 @@ public class TestCardBroker {
     @BeforeEach
     public void setup(){
         Game servant = new StandardHotStoneGame(new AlphaFactory());
-        Invoker invoker = new HotStoneGameInvoker(servant, new NameSpace());
+        Invoker invoker = new RootInvoker(servant, new NameSpace());
         ClientRequestHandler crh =
                 new LocalMethodClientRequestHandler(invoker);
         requestor = new StandardJSONRequestor(crh);

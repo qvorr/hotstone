@@ -19,11 +19,11 @@ package hotstone.broker.main;
 import frds.broker.Invoker;
 import frds.broker.ipc.http.UriTunnelServerRequestHandler;
 import hotstone.broker.common.BrokerConstants;
-import hotstone.broker.doubles.StubGameForBroker;
-import hotstone.broker.server.HotStoneGameInvoker;
 import hotstone.broker.server.NameSpace;
+import hotstone.broker.server.RootInvoker;
 import hotstone.framework.Game;
 import hotstone.standard.Factories.AlphaFactory;
+import hotstone.standard.Factories.SemiStoneFactory;
 import hotstone.standard.StandardHotStoneGame;
 
 /** The main program running the HotStone Server,
@@ -38,10 +38,10 @@ public class HotStoneServer {
   public HotStoneServer() {
     int port = BrokerConstants.HOTSTONE_PORT;
     // Define the server side root servant
-    Game servant = new StandardHotStoneGame(new AlphaFactory());
+    Game servant = new StandardHotStoneGame(new SemiStoneFactory());
 
     // Create server side implementation of Broker roles
-    Invoker invoker = new HotStoneGameInvoker(servant, new NameSpace());
+    Invoker invoker = new RootInvoker(servant, new NameSpace());
     UriTunnelServerRequestHandler srh =
             new UriTunnelServerRequestHandler(invoker, port,
                     BrokerConstants.HOTSTONE_TUNNEL_PATH);

@@ -23,8 +23,8 @@ import frds.broker.marshall.json.StandardJSONRequestor;
 import hotstone.broker.client.GameClientProxy;
 import hotstone.broker.doubles.StubGameForBroker;
 import hotstone.broker.doubles.LocalMethodClientRequestHandler;
-import hotstone.broker.server.HotStoneGameInvoker;
 import hotstone.broker.server.NameSpace;
+import hotstone.broker.server.RootInvoker;
 import hotstone.framework.*;
 
 import hotstone.standard.Factories.AlphaFactory;
@@ -60,7 +60,7 @@ public class TestGameBroker {
     Game servant = new StandardHotStoneGame(new AlphaFactory());
     // Which is injected into the dedicated Invoker which you must
     // develop
-    Invoker invoker = new HotStoneGameInvoker(servant, new NameSpace());
+    Invoker invoker = new RootInvoker(servant, new NameSpace());
 
     // === Next define the client side of the pattern:
     // the client request handler, the requestor, and the client proxy
